@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Character Forge</title>
+    <script>document.documentElement.dataset.theme=['dark','light'].includes(localStorage.getItem('characterForgeTheme'))?localStorage.getItem('characterForgeTheme'):'dark';</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -44,6 +45,16 @@
                     <li data-page="attributes">
                         <i class="fa-solid fa-dice-d20"></i>
                         <span>Atributos</span>
+                    </li>
+
+                    <li data-page="skills">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Perícias</span>
+                    </li>
+
+                    <li data-page="combat">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Combate</span>
                     </li>
 
                     <li data-page="species">

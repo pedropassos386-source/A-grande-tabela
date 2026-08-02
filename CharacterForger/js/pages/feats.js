@@ -1,15 +1,1 @@
-export default function(){
-
-    return `
-
-        <div class="card">
-
-            <h2>Talentos</h2>
-
-            <p>Em construção...</p>
-
-        </div>
-
-    `;
-
-}
+export default function(){return `<div class="feats-page card"><header class="feats-header"><h2>Talentos</h2><p>Escolha talentos e consulte seus requisitos.</p></header><div class="feats-summary-grid"><article class="feats-summary-card">Catálogo<strong id="featsCatalogCount">0</strong></article><article class="feats-summary-card">Selecionados<strong id="featsSelectedCount">0 / 1</strong></article><article class="feats-summary-card">Disponíveis<strong id="featsAvailableCount">0</strong></article></div><div class="feats-toolbar"><label>Buscar<input id="featsSearch" type="search"></label><label>Categoria<select id="featsCategoryFilter"><option value="">Todas</option></select></label><label>Disponibilidade<select id="featsAvailabilityFilter"><option value="all">Todos</option><option value="available">Disponíveis</option><option value="locked">Requisitos não atendidos</option><option value="selected">Selecionados</option></select></label></div><div id="featsMessage" class="feats-message" aria-live="polite"></div><section class="feats-selected-section"><h3>Talentos selecionados</h3><div id="selectedFeats"></div></section><section><h3>Catálogo</h3><div id="featsCatalog" class="feats-catalog-grid"></div></section></div>`;}

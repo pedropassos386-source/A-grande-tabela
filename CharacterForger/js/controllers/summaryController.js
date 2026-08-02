@@ -1,10 +1,13 @@
 import state from '../state.js';
-import { saveState } from '../services/storage.js';
-import speciesData from '../data/species.js';
-import classesData from '../data/classes.js';
+import { carregarDados } from '../services/dataService.js';
+import { calcularVidaMaxima } from '../services/characterStatsService.js';
 
 
 export async function initSummary(){
+    const [speciesData, classesData] = await Promise.all([
+        carregarDados('../data/species.json'),
+        carregarDados('../data/classes.json')
+    ]);
     const species = speciesData.find(
         s => s.id === state.character.species
     );
@@ -33,17 +36,20 @@ export async function initSummary(){
             ? (species.visaoEscuro ? 'Sim' : 'Não')
             : '-';
 
-    // Vida inicial
+    // Vida máxima
     if(classe){
 
         const con =
             state.character.attributes.con.base +
             state.character.attributes.con.species;
 
-        const modCon = Math.floor((con - 10) / 2);
-
         document.getElementById('sumHp').textContent =
-            classe.dadoVida + modCon;
+            calcularVidaMaxima(
+                classe,
+                state.character.level,
+                con,
+                state.character.combat.hpLevels
+            );
 
     }
 

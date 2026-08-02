@@ -1,6 +1,8 @@
 import { loadPage } from "./router.js";
 import { loadState } from './services/storage.js';
+import { inicializarTema } from './services/themeService.js';
 
+inicializarTema();
 loadState();
 
 const titulo = document.querySelector("header h1");

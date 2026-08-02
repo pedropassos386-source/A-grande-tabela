@@ -1,10 +1,7 @@
 import state from "../state.js";
 import { saveState } from '../services/storage.js';
-
-
-function modifier(value) {
-    return Math.floor((value - 10) / 2);
-}
+import { rolarTeste } from '../services/diceService.js';
+import { calcularModificador } from '../utils/modifier.js';
 
 function spentPoints() {
 
@@ -17,21 +14,31 @@ function spentPoints() {
     return total;
 }
 
+function obterValoresDoAtributo(atributo) {
+    const valor = state.character.attributes[atributo];
+    const base = Number(valor.base ?? 8);
+    const species = Number(valor.species ?? 0);
+    const total = base + species;
+
+    return {
+        base,
+        species,
+        total,
+        modificador: calcularModificador(total)
+    };
+}
+
 function updateScreen() {
 
     const attrs = state.character.attributes;
 
     for (const key in attrs) {
 
-        const attr = attrs[key];
+        const { base, species, total, modificador } =
+            obterValoresDoAtributo(key);
 
         // garante números válidos
-        const base = Number(attr.base || 8);
-        const species = Number(attr.species || 0);
-
-        const totalValue = base + species;
-
-        document.getElementById(key).textContent = totalValue;
+        document.getElementById(key).textContent = total;
 
         const card = document.getElementById(key).closest('.attribute-card');
 
@@ -50,7 +57,7 @@ function updateScreen() {
         document.getElementById(key + 'Cost').textContent =
             state.costs[base];
 
-        const mod = modifier(totalValue);
+        const mod = modificador;
 
         const modElement = document.getElementById(key + 'Mod');
 
@@ -225,7 +232,70 @@ function showRollResults(results) {
 
 }
 
+function rolarTesteDeAtributo(button) {
+    const atributo = button?.dataset.attribute;
+
+    if (!atributo || !state.character.attributes[atributo]) {
+        console.error('Atributo inválido para rolagem:', atributo);
+        return;
+    }
+
+    const card = button.closest('.attribute-card');
+
+    if (!card) {
+        console.error('Card de atributo não encontrado para rolagem:', atributo);
+        return;
+    }
+
+    const areaResultado = card.querySelector(
+        `[data-attribute-roll-result="${atributo}"]`
+    );
+
+    if (!areaResultado) {
+        console.error('Área de resultado não encontrada para rolagem:', atributo);
+        return;
+    }
+
+    const { modificador } = obterValoresDoAtributo(atributo);
+    const resultado = rolarTeste(modificador);
+
+    areaResultado.className = 'attribute-roll-result';
+
+    if (resultado.critico) {
+        areaResultado.classList.add('natural-20');
+    }
+
+    if (resultado.falhaCritica) {
+        areaResultado.classList.add('natural-1');
+    }
+
+    areaResultado.innerHTML = `
+        <strong class="attribute-roll-total">Resultado: ${resultado.total}</strong>
+        <span class="attribute-roll-details">1d20: ${resultado.dado} ${formatarOperacaoDoModificador(resultado.modificador)}</span>
+        ${resultado.critico
+            ? '<span class="attribute-roll-natural">20 natural</span>'
+            : (resultado.falhaCritica
+                ? '<span class="attribute-roll-natural">1 natural</span>'
+                : '')}
+    `;
+
+    return resultado;
+}
+
+function formatarOperacaoDoModificador(modificador) {
+    return modificador >= 0
+        ? `+ ${modificador}`
+        : `- ${Math.abs(modificador)}`;
+}
+
 export function initPointBuy(){
+
+    const attributeGrid = document.querySelector('.attribute-grid');
+
+    if (!attributeGrid) {
+        console.error('Grid de atributos não encontrado.');
+        return;
+    }
 
 
     // Botões +
@@ -253,6 +323,16 @@ export function initPointBuy(){
         });
 
     });
+
+    attributeGrid.onclick = event => {
+        const button = event.target.closest('.attribute-roll-button');
+
+        if (!button) {
+            return;
+        }
+
+        rolarTesteDeAtributo(button);
+    };
 
     // Resetar
     const resetBtn = document.getElementById('resetAttributes');

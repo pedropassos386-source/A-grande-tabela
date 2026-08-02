@@ -1,0 +1,70 @@
+@media (max-width:900px){
+    .home-summary-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .home-attributes-grid{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+    .combat-stat-card-large{
+        grid-column:span 1;
+    }
+
+    .merchant-overview,.inventory-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+@media (max-width:640px){
+    .home-hero,
+    .home-section{
+        padding:20px;
+    }
+
+    .home-hero h2{
+        font-size:25px;
+    }
+
+    .home-hero,.home-theme-control{flex-direction:column;align-items:stretch}.theme-toggle{justify-content:center}
+
+    .home-form-grid,
+    .home-summary-grid,
+    .home-attributes-grid{
+        grid-template-columns:1fr;
+    }
+
+    .home-actions-grid{
+        grid-template-columns:1fr;
+    }
+
+    .home-action-card{
+        min-height:0;
+    }
+
+    .combat-stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .combat-hp-controls{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .combat-hp-input{
+        grid-column:1 / -1;
+        grid-row:1;
+    }
+
+    .combat-hp-level-list,
+    .combat-hp-level-actions,
+    .combat-hp-choice-actions{
+        grid-template-columns:1fr;
+    }
+
+    .inventory-summary-grid,.equipment-catalog-grid,.inventory-grid{grid-template-columns:1fr}
+    .combat-attacks-grid{grid-template-columns:1fr}
+    .combat-attack-actions{flex-direction:column}
+    .equipment-toolbar{flex-direction:column}
+    .equipment-toolbar input,.equipment-toolbar select{width:100%}
+    .market-layout{grid-template-columns:1fr}
+    .market-wallet-grid{grid-template-columns:repeat(2,1fr)}
+    .merchant-overview,.inventory-overview-grid{grid-template-columns:1fr}
+}

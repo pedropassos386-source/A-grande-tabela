@@ -1,6 +1,6 @@
 import state from '../state.js';
 import { saveState } from '../services/storage.js';
-import speciesData from '../data/species.js';
+import { carregarDados } from '../services/dataService.js';
 
 
 function limparBonusEspecie() {
@@ -30,6 +30,7 @@ function aplicarBonusEspecie(species) {
 
 export async function initSpecies() {
     const select = document.getElementById('speciesSelect');
+    const speciesData = await carregarDados('../data/species.json');
 
     speciesData.forEach(species => {
 
@@ -47,7 +48,7 @@ export async function initSpecies() {
 
         select.value = state.character.species;
 
-        showSpecies(state.character.species);
+        showSpecies(state.character.species, speciesData);
 
     }
 
@@ -65,16 +66,13 @@ export async function initSpecies() {
 
         saveState();
 
-        showSpecies(select.value);
-
-        // Atualiza os atributos se a página estiver aberta
-        import('./pointbuyController.js').then(module => module.initPointBuy());
+        showSpecies(select.value, speciesData);
 
     });
 
 }
 
-function showSpecies(id) {
+function showSpecies(id, speciesData) {
 
     const info = document.getElementById('speciesInfo');
 

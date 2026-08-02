@@ -1,0 +1,17 @@
+[
+  {"id":"mercado_geral","nome":"Mercado Geral","descricao":"Itens comuns para aventureiros.","categorias":["aventura","recipiente","iluminacao","consumivel","alimentacao","roupa","escrita","diverso"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"ferreiro","nome":"Ferreiro","descricao":"Armas, armaduras e metalurgia.","categorias":["arma","armadura","escudo","municao"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"armeiro","nome":"Armeiro","descricao":"Equipamento militar especializado.","categorias":["arma","armadura","escudo","municao"],"markupCompra":1.1,"multiplicadorVenda":0.5},
+  {"id":"alquimista","nome":"Alquimista","descricao":"Poções, ácidos e compostos.","categorias":["consumivel","componente"],"markupCompra":1.15,"multiplicadorVenda":0.5},
+  {"id":"herbalista","nome":"Herbalista","descricao":"Ervas e suprimentos de cura.","categorias":["consumivel","ferramenta"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"taverna","nome":"Taverna","descricao":"Alimentação e bebidas.","categorias":["alimentacao","servico"],"markupCompra":1,"multiplicadorVenda":0.4},
+  {"id":"estalagem","nome":"Estalagem","descricao":"Hospedagem para viajantes.","categorias":["hospedagem"],"markupCompra":1,"multiplicadorVenda":0},
+  {"id":"estabulo","nome":"Estábulo","descricao":"Montarias e cuidados.","categorias":["animal","montaria","transporte_terrestre","servico"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"alfaiate","nome":"Alfaiate","descricao":"Roupas e acessórios.","categorias":["roupa"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"loja_arcana","nome":"Loja Arcana","descricao":"Focos e reagentes mágicos.","categorias":["foco_magico","componente"],"markupCompra":1.2,"multiplicadorVenda":0.5},
+  {"id":"templo","nome":"Templo","descricao":"Símbolos e serviços sagrados.","categorias":["simbolo_sagrado","servico"],"markupCompra":1,"multiplicadorVenda":0.4},
+  {"id":"ferramentas_oficios","nome":"Ferramentas e Ofícios","descricao":"Ferramentas e kits profissionais.","categorias":["ferramenta","kit"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"instrumentos_musicais","nome":"Instrumentos Musicais","descricao":"Instrumentos para artistas.","categorias":["instrumento"],"markupCompra":1,"multiplicadorVenda":0.5},
+  {"id":"transportes","nome":"Transportes","descricao":"Veículos, passagens e viagens.","categorias":["transporte_terrestre","transporte_maritimo","veiculo","servico"],"markupCompra":1,"multiplicadorVenda":0.4},
+  {"id":"mercado_negro","nome":"Mercado Negro","descricao":"Mercadorias difíceis de encontrar.","categorias":["arma","consumivel","componente","diverso"],"markupCompra":1.5,"multiplicadorVenda":0.6}
+]

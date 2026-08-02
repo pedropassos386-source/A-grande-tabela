@@ -8,6 +8,17 @@
 body{
     background:var(--background);
     color:var(--text);
+    transition:background-color .2s ease,color .2s ease;
+}
+
+:root[data-theme="light"] body{background:linear-gradient(180deg,var(--background) 0%,var(--background-soft) 100%)}
+
+.sidebar,header,.card,button,input,select{
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+
+@media (prefers-reduced-motion: reduce){
+    body,.sidebar,header,.card,button,input,select{transition:none;}
 }
 
 ul{

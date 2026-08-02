@@ -1,0 +1,20 @@
+[
+  { "id": "acrobacia", "nome": "Acrobacia", "atributo": "dex" },
+  { "id": "arcanismo", "nome": "Arcanismo", "atributo": "int" },
+  { "id": "atletismo", "nome": "Atletismo", "atributo": "str" },
+  { "id": "atuacao", "nome": "Atuação", "atributo": "cha" },
+  { "id": "enganacao", "nome": "Enganação", "atributo": "cha" },
+  { "id": "furtividade", "nome": "Furtividade", "atributo": "dex" },
+  { "id": "historia", "nome": "História", "atributo": "int" },
+  { "id": "intimidacao", "nome": "Intimidação", "atributo": "cha" },
+  { "id": "intuicao", "nome": "Intuição", "atributo": "wis" },
+  { "id": "investigacao", "nome": "Investigação", "atributo": "int" },
+  { "id": "medicina", "nome": "Medicina", "atributo": "wis" },
+  { "id": "natureza", "nome": "Natureza", "atributo": "int" },
+  { "id": "percepcao", "nome": "Percepção", "atributo": "wis" },
+  { "id": "persuasao", "nome": "Persuasão", "atributo": "cha" },
+  { "id": "prestidigitacao", "nome": "Prestidigitação", "atributo": "dex" },
+  { "id": "religiao", "nome": "Religião", "atributo": "int" },
+  { "id": "sobrevivencia", "nome": "Sobrevivência", "atributo": "wis" },
+  { "id": "adestrar_animais", "nome": "Adestrar Animais", "atributo": "wis" }
+]

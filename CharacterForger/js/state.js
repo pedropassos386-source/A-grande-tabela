@@ -1,4 +1,5 @@
-const state = {
+export function criarEstadoInicial() {
+    return {
 
     points: 27,
 
@@ -21,11 +22,68 @@ const state = {
 
         level: 1,
 
+        combat: {
+            currentHp: null,
+            temporaryHp: 0,
+            hpLevels: {}
+        },
+
+        inventory: {
+            items: [],
+            properties: [],
+            currency: { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 }
+        },
+
+        market: {
+            selectedMerchant: 'mercado_geral',
+            stock: {},
+            cart: [],
+            transactionHistory: []
+        },
+
         species: null,
 
         class: null,
 
         background: null,
+
+        feats: { selected: [], manualLimit: 1, choices: {}, sources: { class: [], background: [], species: [], manual: [], legacy: [] } },
+
+        proficiencies: {
+            skills: [],
+            tools: [],
+            weapons: [],
+            armors: [],
+            sources: {
+                background: {
+                    skills: [],
+                    tools: [],
+                    weapons: [],
+                    armors: []
+                },
+                class: {
+                    skills: [],
+                    tools: [],
+                    weapons: [],
+                    armors: []
+                },
+                legacy: {
+                    skills: [],
+                    tools: [],
+                    weapons: [],
+                    armors: []
+                }
+            }
+        },
+
+        languages: {
+            all: [],
+            sources: {
+                background: [],
+                species: [],
+                class: []
+            }
+        },
 
         attributes: {
             str: { base: 8, species: 0 },
@@ -38,6 +96,9 @@ const state = {
 
     }
 
+    };
 }
+
+const state = criarEstadoInicial();
 
 export default state;

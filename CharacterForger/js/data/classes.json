@@ -1,0 +1,100 @@
+[
+  {
+    "id": "guerreiro",
+    "nome": "Guerreiro",
+    "dadoVida": 10,
+    "descricao": "Especialista em combate marcial e armas.",
+    "profiencias": [
+      "Armaduras leves",
+      "Armaduras médias",
+      "Armaduras pesadas",
+      "Escudos",
+      "Armas simples",
+      "Armas marciais"
+    ],
+    "pericias": [
+      "Atletismo",
+      "Intimidação",
+      "Percepção",
+      "Sobrevivência"
+    ],
+    "periciasDisponiveis": [
+      "acrobacia",
+      "adestrar_animais",
+      "atletismo",
+      "historia",
+      "intimidacao",
+      "intuicao",
+      "percepcao",
+      "sobrevivencia"
+    ],
+    "quantidadePericias": 2,
+    "proficienciasArmas": ["armas_simples", "armas_marciais"],
+    "proficienciasArmaduras": ["armaduras_leves", "armaduras_medias", "armaduras_pesadas", "escudos"]
+  },
+  {
+    "id": "mago",
+    "nome": "Mago",
+    "dadoVida": 6,
+    "descricao": "Conjurador dedicado ao estudo da magia.",
+    "profiencias": [
+      "Adagas",
+      "Dardos",
+      "Fundas",
+      "Bordões",
+      "Bestas leves"
+    ],
+    "pericias": [
+      "Arcanismo",
+      "História",
+      "Investigação",
+      "Religião"
+    ],
+    "periciasDisponiveis": [
+      "arcanismo",
+      "historia",
+      "intuicao",
+      "investigacao",
+      "medicina",
+      "religiao"
+    ],
+    "quantidadePericias": 2,
+    "proficienciasArmas": ["adaga", "dardo", "funda", "bordao", "besta_leve"],
+    "proficienciasArmaduras": []
+  },
+  {
+    "id": "ladino",
+    "nome": "Ladino",
+    "dadoVida": 8,
+    "descricao": "Especialista em furtividade e precisão.",
+    "profiencias": [
+      "Armaduras leves",
+      "Armas simples",
+      "Bestas de mão",
+      "Espadas longas",
+      "Rapieiras"
+    ],
+    "pericias": [
+      "Acrobacia",
+      "Furtividade",
+      "Enganação",
+      "Prestidigitação"
+    ],
+    "periciasDisponiveis": [
+      "acrobacia",
+      "atletismo",
+      "enganacao",
+      "intuicao",
+      "intimidacao",
+      "investigacao",
+      "percepcao",
+      "atuacao",
+      "persuasao",
+      "prestidigitacao",
+      "furtividade"
+    ],
+    "quantidadePericias": 4,
+    "proficienciasArmas": ["armas_simples", "besta_de_mao", "espada_longa", "rapieira", "espada_curta"],
+    "proficienciasArmaduras": ["armaduras_leves"]
+  }
+]

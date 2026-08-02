@@ -22,6 +22,16 @@ export default function(){
 
         </div>
 
+        <section id="classSkills" class="class-skills" hidden>
+
+            <h3>Perícias de Classe</h3>
+
+            <div id="classSkillsOptions" class="class-skills-options"></div>
+
+            <p id="classSkillsCounter" class="class-skills-counter"></p>
+
+        </section>
+
     </div>
 
     `;

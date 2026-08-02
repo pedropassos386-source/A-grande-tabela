@@ -72,6 +72,20 @@ function attributeCard(id, nome){
 
         <div class="species-bonus" id="${id}Species"></div>
 
+        <button
+            type="button"
+            class="attribute-roll-button"
+            data-attribute="${id}"
+            aria-label="Rolar teste de ${nome}">
+            <i class="fa-solid fa-dice-d20"></i>
+            Rolar
+        </button>
+
+        <div
+            class="attribute-roll-result"
+            data-attribute-roll-result="${id}"
+            aria-live="polite"></div>
+
         <div class="cost">
             Custo
             <span id="${id}Cost">0</span>

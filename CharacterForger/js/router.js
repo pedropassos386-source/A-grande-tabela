@@ -1,5 +1,7 @@
 import home from './pages/home.js';
 import attributes from "./pages/attributes.js";
+import skills from "./pages/skills.js";
+import combat from "./pages/combat.js";
 import species from "./pages/species.js";
 import classes from "./pages/classes.js";
 import background from "./pages/background.js";
@@ -11,6 +13,8 @@ import summary from "./pages/summary.js";
 const pages = {
     home,
     attributes,
+    skills,
+    combat,
     species,
     classes,
     background,
@@ -63,6 +67,20 @@ export function loadPage(page){
 
             break;
 
+        case "skills":
+
+            import("./controllers/skillsController.js")
+                .then(module => module.initSkills());
+
+            break;
+
+        case "combat":
+
+            import("./controllers/combatController.js")
+                .then(module => module.initCombat());
+
+            break;
+
         case "species":
 
             import("./controllers/speciesController.js")
@@ -75,6 +93,24 @@ export function loadPage(page){
             import("./controllers/classController.js")
                 .then(module => module.initClasses());
 
+            break;
+
+        case "background":
+
+            import("./controllers/backgroundController.js")
+                .then(module => module.initBackground());
+
+            break;
+
+        case "equipment":
+
+            import("./controllers/equipmentController.js")
+                .then(module => module.initEquipment());
+
+            break;
+
+        case "feats":
+            import("./controllers/featsController.js").then(module => module.initFeats());
             break;
 
         case "summary":

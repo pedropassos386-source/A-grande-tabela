@@ -1,0 +1,20 @@
+[
+  {
+    "id": "soldado",
+    "nome": "Soldado",
+    "descricao": "Você foi treinado para servir em conflitos e conhece a disciplina da vida militar.",
+    "pericias": ["atletismo", "intimidacao"],
+    "ferramentas": ["kit_jogos"],
+    "idiomas": [],
+    "talento": "Patente Militar"
+  },
+  {
+    "id": "sabio",
+    "nome": "Sábio",
+    "descricao": "Você dedicou sua vida ao estudo, à pesquisa e à busca por conhecimento.",
+    "pericias": ["arcanismo", "historia"],
+    "ferramentas": [],
+    "idiomas": ["idioma_a_escolher"],
+    "talento": "Pesquisador"
+  }
+]
