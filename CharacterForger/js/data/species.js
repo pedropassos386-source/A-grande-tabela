@@ -1,4 +1,4 @@
-[
+export default [
   {
     "id": "humano",
     "nome": "Humano",

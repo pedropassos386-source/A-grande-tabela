@@ -1,5 +1,5 @@
-import state from "./state.js";
-import { saveState } from './storage.js';
+import state from "../state.js";
+import { saveState } from '../services/storage.js';
 
 
 function modifier(value) {

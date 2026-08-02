@@ -1,21 +1,28 @@
 import { loadPage } from "./router.js";
-import { loadState } from './storage.js';
+import { loadState } from './services/storage.js';
 
 loadState();
 
 const titulo = document.querySelector("header h1");
 
-document.querySelectorAll(".sidebar li").forEach(item=>{
+document
+.querySelectorAll(".sidebar li")
+.forEach(item => {
 
-    item.addEventListener("click",()=>{
+    item.addEventListener("click", () => {
 
         document
         .querySelectorAll(".sidebar li")
-        .forEach(li=>li.classList.remove("active"));
+        .forEach(li => li.classList.remove("active"));
 
         item.classList.add("active");
 
-        titulo.textContent = item.querySelector("span").textContent;
+        const texto = item.querySelector("span");
+
+        titulo.textContent =
+            texto
+                ? texto.textContent
+                : item.textContent.trim();
 
         loadPage(item.dataset.page);
 

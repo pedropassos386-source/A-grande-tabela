@@ -1,14 +1,9 @@
-import state from './state.js';
-import { saveState } from './storage.js';
+import state from '../state.js';
+import { saveState } from '../services/storage.js';
+import classesData from '../data/classes.js';
 
-let classesData = [];
 
 export async function initClasses(){
-
-    const response = await fetch('./data/classes.json');
-
-    classesData = await response.json();
-
     const select = document.getElementById('classSelect');
 
     classesData.forEach(classe=>{

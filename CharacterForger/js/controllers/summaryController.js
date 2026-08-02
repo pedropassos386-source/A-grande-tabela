@@ -1,14 +1,10 @@
-import state from './state.js';
+import state from '../state.js';
+import { saveState } from '../services/storage.js';
+import speciesData from '../data/species.js';
+import classesData from '../data/classes.js';
 
 
 export async function initSummary(){
-
-    const speciesData = await fetch('./data/species.json')
-        .then(r => r.json());
-
-    const classesData = await fetch('./data/classes.json')
-        .then(r => r.json());
-
     const species = speciesData.find(
         s => s.id === state.character.species
     );

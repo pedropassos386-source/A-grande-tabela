@@ -1,7 +1,7 @@
-import state from './state.js';
-import { saveState } from './storage.js';
+import state from '../state.js';
+import { saveState } from '../services/storage.js';
+import speciesData from '../data/species.js';
 
-let speciesData = [];
 
 function limparBonusEspecie() {
 
@@ -29,11 +29,6 @@ function aplicarBonusEspecie(species) {
 }
 
 export async function initSpecies() {
-
-    const response = await fetch('./data/species.json');
-
-    speciesData = await response.json();
-
     const select = document.getElementById('speciesSelect');
 
     speciesData.forEach(species => {
@@ -73,7 +68,7 @@ export async function initSpecies() {
         showSpecies(select.value);
 
         // Atualiza os atributos se a página estiver aberta
-        import('./pointbuy.js').then(module => module.initPointBuy());
+        import('./pointbuyController.js').then(module => module.initPointBuy());
 
     });
 

@@ -22,60 +22,64 @@ const pages = {
 
 export function loadPage(page){
 
+    console.log("Página solicitada:", page);
+
     const content =
-        document.getElementById('content');
+        document.getElementById("content");
+
+    console.log("Função encontrada:", pages[page]);
 
     content.innerHTML = pages[page]();
 
-    // menu ativo
+    // Menu ativo
     document
-        .querySelectorAll('nav li')
+        .querySelectorAll("nav li")
         .forEach(item => {
 
-            item.classList.remove('active');
+            item.classList.remove("active");
 
             if(item.dataset.page === page){
 
-                item.classList.add('active');
+                item.classList.add("active");
 
             }
 
         });
 
-    // inicializa páginas específicas
+    // Inicializa páginas específicas
     switch(page){
 
-        case 'home':
+        case "home":
 
-            import('./homeController.js')
+            import("./controllers/homeController.js")
                 .then(module => module.initHome());
 
             break;
 
-        case 'attributes':
+        case "attributes":
 
-            import('./pointbuy.js')
+            import("./controllers/pointbuyController.js")
                 .then(module => module.initPointBuy());
 
             break;
 
-        case 'species':
+        case "species":
 
-            import('./speciesController.js')
+            import("./controllers/speciesController.js")
                 .then(module => module.initSpecies());
 
             break;
 
-        case 'classes':
+        case "classes":
 
-            import('./classController.js')
+            import("./controllers/classController.js")
                 .then(module => module.initClasses());
 
             break;
 
-        case 'summary':
+        case "summary":
 
-            import('./summaryController.js')
+            import("./controllers/summaryController.js")
                 .then(module => module.initSummary());
 
             break;

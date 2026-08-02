@@ -1,6 +1,5 @@
-import state from './state.js';
-
-import { saveState } from './storage.js';
+import state from '../state.js';
+import { saveState } from '../services/storage.js';
 
 
 export function initHome(){
@@ -20,6 +19,12 @@ export function initHome(){
         return;
 
     }
+    
+    nameInput.value =
+    state.character.name || '';
+
+    levelInput.value =
+    state.character.level || 1;
 
     nameInput.addEventListener('input',()=>{
 
